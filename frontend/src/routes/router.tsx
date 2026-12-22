@@ -3,28 +3,20 @@ import { createBrowserRouter, type RouteObject } from 'react-router'
 import { RootLayout } from '@/components/layout/RootLayout'
 import { AboutPage } from '@/pages/AboutPage'
 import { ComingSoonPage } from '@/pages/ComingSoonPage'
+import { ExplorePage } from '@/pages/ExplorePage'
 import { HomePage } from '@/pages/HomePage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 
 const pageRoutes: RouteObject[] = [
   { index: true, element: <HomePage /> },
   { path: 'about', element: <AboutPage /> },
+  { path: 'explore', element: <ExplorePage /> },
 
   // Route shells for pages delivered in later stages.
   {
-    path: 'explore',
-    element: (
-      <ComingSoonPage
-        title="Explore movies"
-        description="Browse by genre, sort by popularity or rating, and find something new."
-        stage={3}
-      />
-    ),
-  },
-  {
     path: 'search',
     element: (
-      <ComingSoonPage title="Search" description="Search results for movies across TMDB." stage={3} />
+      <ComingSoonPage title="Search" description="Search results for movies across TMDB." stage={4} />
     ),
   },
   {

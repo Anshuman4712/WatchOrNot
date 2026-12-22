@@ -1,4 +1,4 @@
-import { type FormEvent, useId, useState } from 'react'
+import { type FormEvent, type ReactNode, useId, useState } from 'react'
 import { Search } from 'lucide-react'
 import { useNavigate, useSearchParams } from 'react-router'
 
@@ -9,10 +9,12 @@ interface SearchBarProps {
   className?: string
   autoFocus?: boolean
   onSubmitted?: () => void
+  /** Content inside the right edge of the field (e.g. a filters button). */
+  trailing?: ReactNode
 }
 
-/** Movie search field. Submits to /search?q=… (results arrive in Stage 3/4). */
-export function SearchBar({ className, autoFocus, onSubmitted }: SearchBarProps) {
+/** Movie search field. Submits to /search?q=… (results arrive in Stage 4). */
+export function SearchBar({ className, autoFocus, onSubmitted, trailing }: SearchBarProps) {
   const id = useId()
   const navigate = useNavigate()
   const [params] = useSearchParams()
@@ -40,7 +42,7 @@ export function SearchBar({ className, autoFocus, onSubmitted }: SearchBarProps)
         Search movies
       </label>
       <Search
-        className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+        className="pointer-events-none absolute top-1/2 left-3.5 size-4.5 -translate-y-1/2 text-muted-foreground"
         aria-hidden="true"
       />
       <Input
@@ -52,8 +54,12 @@ export function SearchBar({ className, autoFocus, onSubmitted }: SearchBarProps)
         autoComplete="off"
         autoFocus={autoFocus}
         maxLength={100}
-        className="h-9 rounded-full border-border bg-surface-2/80 pl-9 transition-colors focus-visible:bg-surface-2"
+        className={cn(
+          'h-11 rounded-xl border-transparent bg-surface-1 pl-10 text-[0.95rem] transition-colors focus-visible:bg-surface-2',
+          trailing && 'pr-14',
+        )}
       />
+      {trailing && <div className="absolute inset-y-0 right-1.5 flex items-center">{trailing}</div>}
     </form>
   )
 }

@@ -40,6 +40,7 @@ THIRD_PARTY_APPS = [
 
 LOCAL_APPS = [
     "apps.core",
+    "apps.movies",
 ]
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
@@ -144,7 +145,7 @@ CORS_ALLOWED_ORIGINS = env.list("CORS_ALLOWED_ORIGINS", default=[])
 
 
 # --- External services --------------------------------------------------
-# Used from Stage 4 (TMDB integration). Never expose this key to the frontend.
+# Used by apps.movies (TMDB proxy). Never expose this key to the frontend.
 
 TMDB_API_KEY = env.str("TMDB_API_KEY", default="")
 

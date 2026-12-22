@@ -52,7 +52,12 @@ export function MovieGrid({
   return (
     <div className={cn(gridClasses, className)}>
       {movies.map((movie, index) => (
-        <MovieCard key={movie.id} movie={movie} priority={index < 6} />
+        <MovieCard
+          key={movie.id}
+          movie={movie}
+          priority={index < 6}
+          sizes="(min-width: 1280px) 16vw, (min-width: 1024px) 18vw, (min-width: 768px) 23vw, (min-width: 640px) 31vw, 47vw"
+        />
       ))}
     </div>
   )

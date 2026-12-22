@@ -1,26 +1,52 @@
+import { useEffect, useState } from 'react'
 import { type Location, Outlet, ScrollRestoration } from 'react-router'
 
 import { Footer } from './Footer'
-import { Navbar } from './Navbar'
+import { Sidebar } from './Sidebar'
+import { TopBar } from './TopBar'
 
-/** Shell shared by every page: skip link, navbar, page content, footer. */
+/** App shell shared by every page: sidebar (desktop), top bar, page content, footer. */
 export function RootLayout() {
+  const [sidebarOpen, setSidebarOpen] = useState(readSidebarOpen)
+
+  // Remember the choice between visits.
+  useEffect(() => {
+    try {
+      localStorage.setItem(SIDEBAR_KEY, sidebarOpen ? '1' : '0')
+    } catch {
+      // Storage can be blocked (e.g. private mode); the default is fine then.
+    }
+  }, [sidebarOpen])
+
   return (
-    <div className="flex min-h-svh flex-col bg-background text-foreground">
+    <div className="flex min-h-svh bg-background text-foreground">
       <a
         href="#main"
         className="sr-only z-50 rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
         Skip to content
       </a>
-      <Navbar />
-      <main id="main" className="flex flex-1 flex-col">
-        <Outlet />
-      </main>
-      <Footer />
+      {sidebarOpen && <Sidebar onClose={() => setSidebarOpen(false)} />}
+      <div className="flex min-w-0 flex-1 flex-col">
+        <TopBar sidebarOpen={sidebarOpen} onOpenSidebar={() => setSidebarOpen(true)} />
+        <main id="main" className="flex flex-1 flex-col">
+          <Outlet />
+        </main>
+        <Footer />
+      </div>
       <ScrollRestoration getKey={scrollKey} />
     </div>
   )
+}
+
+const SIDEBAR_KEY = 'won:sidebar-open'
+
+function readSidebarOpen(): boolean {
+  try {
+    return localStorage.getItem(SIDEBAR_KEY) !== '0'
+  } catch {
+    return true
+  }
 }
 
 /** Unique per full page load. */

@@ -6,7 +6,7 @@ WatchOrNot is a full-stack movie discovery and community review platform:
 browse real movie data from TMDB, rate and review films, keep a watchlist and
 discuss movies with other fans.
 
-> **Status:** Stage 2 of 10 — design system and UI. See [Development plan](#development-plan).
+> **Status:** Stage 3 of 10 — homepage and movie discovery. See [Development plan](#development-plan).
 
 ## Tech stack
 
@@ -39,7 +39,8 @@ WatchOrNot/
 │   └── .env.example
 ├── backend/               Django + DRF API
 │   ├── apps/
-│   │   └── core/          Health check and shared utilities
+│   │   ├── core/          Health check and shared utilities
+│   │   └── movies/        TMDB proxy: discovery lists, genres, discover filters
 │   ├── config/
 │   │   ├── settings/      base.py, dev.py, prod.py
 │   │   └── urls.py        All API routes under /api/
@@ -72,7 +73,7 @@ A dark, cinematic theme built from the logo. Tokens live in
 - Node.js 22+ and npm
 - Python 3.12+
 - PostgreSQL 15+ (optional until Stage 5 — SQLite is used if `DATABASE_URL` is empty)
-- A TMDB API key (needed from Stage 4)
+- A TMDB API key (v3 key or v4 read token) — needed for movie data
 
 ## Getting started
 
@@ -89,6 +90,26 @@ python manage.py runserver
 
 The API runs at <http://localhost:8000/api/>. Check it with
 <http://localhost:8000/api/health/>.
+
+### API endpoints
+
+All movie data comes from TMDB through the backend, so the key never reaches the browser.
+
+| Endpoint | Query parameters |
+|----------|------------------|
+| `GET /api/health/` | — |
+| `GET /api/movies/featured/` | — (top 5 trending today with backdrops; cached 24 h) |
+| `GET /api/movies/trending/` | `window` = `day` \| `week` (default), `page` |
+| `GET /api/movies/popular/` | `page` |
+| `GET /api/movies/upcoming/` | `page` (only films not yet released anywhere, most anticipated first) |
+| `GET /api/movies/discover/` | `sort` = `popular` \| `top_rated` \| `newest` \| `oldest`, `genre`, `year`, `min_rating` (1–9), `page` (1–500) |
+| `GET /api/genres/` | — |
+
+Errors: `400` for invalid parameters, `502` if TMDB fails or can't be reached, `503` if no key is configured.
+
+> **TMDB blocked by your ISP?** Some providers (e.g. Jio in India) block
+> `api.themoviedb.org` at the DNS level, which makes every movie request time out
+> with a 502. Switch your DNS to 1.1.1.1 or 8.8.8.8 and restart the backend.
 
 > Database migrations are intentionally **not** run yet: the custom User model
 > is introduced in Stage 5/6 and must exist before the first migration.
@@ -140,7 +161,7 @@ Everything prefixed `VITE_` is bundled into the browser build, so secrets never 
 
 1. ✅ Project foundation and environment setup
 2. ✅ Frontend design system and UI
-3. Homepage and movie discovery
+3. ✅ Homepage and movie discovery
 4. TMDB API integration
 5. Backend and database architecture
 6. Authentication and user profiles

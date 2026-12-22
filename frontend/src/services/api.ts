@@ -15,6 +15,9 @@ export const api = axios.create({
 export function getErrorMessage(error: unknown): string {
   if (axios.isAxiosError(error)) {
     if (error.response) {
+      // The API answers errors with { detail: "..." } where it can.
+      const detail: unknown = (error.response.data as { detail?: unknown } | undefined)?.detail
+      if (typeof detail === 'string' && detail) return detail
       return `Request failed with status ${error.response.status}`
     }
     if (error.code === 'ECONNABORTED') {

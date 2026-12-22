@@ -6,7 +6,7 @@ export interface NavItem {
   icon: LucideIcon
 }
 
-/** Primary navigation shown in the navbar and mobile menu. */
+/** Primary navigation shown in the sidebar, mobile menu and footer. */
 export const primaryNav: NavItem[] = [
   { label: 'Home', to: '/', icon: House },
   { label: 'Explore', to: '/explore', icon: Compass },

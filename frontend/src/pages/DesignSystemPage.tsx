@@ -15,6 +15,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useBackendHealth } from '@/hooks/useBackendHealth'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
+import type { MovieSummary } from '@/types/movie'
 
 const brandColors = [
   { name: 'Gold', token: 'brand-gold', hex: '#FDCF46', className: 'bg-brand-gold' },
@@ -34,13 +35,22 @@ const surfaces = [
 
 /**
  * Component sample cards for this preview. They are NOT movie data: titles are
- * generic and there are no posters. Real TMDB data arrives in Stage 4.
+ * generic and there are no posters. Real pages use TMDB data.
  */
-const sampleCards = [
-  { id: -1, title: 'Card with rating', posterUrl: null, releaseYear: 2026, rating: 8.4 },
-  { id: -2, title: 'Card without rating', posterUrl: null, releaseYear: 2025, rating: null },
-  { id: -3, title: 'A much longer card title that is truncated to one line', posterUrl: null, releaseYear: null, rating: 6.1 },
-  { id: -4, title: 'Broken image falls back', posterUrl: '/missing-poster.jpg', releaseYear: 2024, rating: 9.2 },
+const sampleCard = (card: Pick<MovieSummary, 'id' | 'title' | 'posterUrl' | 'releaseYear' | 'rating'>): MovieSummary => ({
+  overview: '',
+  backdropUrl: null,
+  releaseDate: null,
+  voteCount: 0,
+  genreIds: [],
+  ...card,
+})
+
+const sampleCards: MovieSummary[] = [
+  sampleCard({ id: -1, title: 'Card with rating', posterUrl: null, releaseYear: 2026, rating: 8.4 }),
+  sampleCard({ id: -2, title: 'Card without rating', posterUrl: null, releaseYear: 2025, rating: null }),
+  sampleCard({ id: -3, title: 'A much longer card title that is truncated to one line', posterUrl: null, releaseYear: null, rating: 6.1 }),
+  sampleCard({ id: -4, title: 'Broken image falls back', posterUrl: '/missing-poster.jpg', releaseYear: 2024, rating: 9.2 }),
 ]
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
