@@ -6,7 +6,7 @@ WatchOrNot is a full-stack movie discovery and community review platform:
 browse real movie data from TMDB, rate and review films, keep a watchlist and
 discuss movies with other fans.
 
-> **Status:** Stage 1 of 10 — project foundation. See [Development plan](#development-plan).
+> **Status:** Stage 2 of 10 — design system and UI. See [Development plan](#development-plan).
 
 ## Tech stack
 
@@ -23,8 +23,13 @@ discuss movies with other fans.
 WatchOrNot/
 ├── frontend/              React + TypeScript + Vite app
 │   ├── src/
-│   │   ├── assets/brand/  Logo and brand assets
-│   │   ├── components/    ui/ (shadcn primitives), layout/
+│   │   ├── assets/brand/  Logo (original + transparent web mark)
+│   │   ├── components/
+│   │   │   ├── ui/        shadcn/ui primitives (button, badge, input, sheet…)
+│   │   │   ├── brand/     Logo and emblem
+│   │   │   ├── layout/    Root layout, navbar, mobile menu, search bar, footer
+│   │   │   ├── common/    Empty, error, loading states; page and section headers
+│   │   │   └── movie/     Movie card, grid, skeleton, rating badge, poster fallback
 │   │   ├── hooks/         Reusable React hooks
 │   │   ├── lib/           Config and utilities
 │   │   ├── pages/         Route-level pages
@@ -42,6 +47,25 @@ WatchOrNot/
 │   └── .env.example
 └── CLAUDE.md              Project instructions
 ```
+
+## Design system
+
+A dark, cinematic theme built from the logo. Tokens live in
+`frontend/src/index.css`.
+
+| Token | Value | Use |
+|-------|-------|-----|
+| `brand-gold` | `#FDCF46` | Ratings, gradient start |
+| `brand-amber` | `#F8A828` | **Primary** — buttons, links, focus rings |
+| `brand-orange` | `#E7731B` | Gradient, glows |
+| `brand-ember` | `#CE5716` | Gradient end |
+| `brand-rust` | `#8A3106` | Deep accent |
+| `background` / `surface-1…3` | warm near-black → charcoal | Page and layered surfaces |
+
+- **Fonts:** Outfit (headings), Geist (body), both self-hosted via Fontsource.
+- **Utilities:** `container-page`, `bg-brand-gradient`, `text-brand-gradient`, `bg-spotlight`, `animate-fade-up`.
+- **Living style guide:** run the dev server and open <http://localhost:5173/design>
+  (development builds only).
 
 ## Prerequisites
 
@@ -115,7 +139,7 @@ Everything prefixed `VITE_` is bundled into the browser build, so secrets never 
 ## Development plan
 
 1. ✅ Project foundation and environment setup
-2. Frontend design system and UI
+2. ✅ Frontend design system and UI
 3. Homepage and movie discovery
 4. TMDB API integration
 5. Backend and database architecture

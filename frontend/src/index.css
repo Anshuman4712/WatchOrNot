@@ -2,43 +2,70 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist";
+@import "@fontsource-variable/outfit";
 
 @custom-variant dark (&:is(.dark *));
 
+/* ==========================================================================
+   WatchOrNot design tokens
+   A dark, cinematic theme. The accent palette is sampled from the logo:
+   gold #FDCF46 → amber #F8A828 → orange #E7731B → ember #CE5716 → rust #8A3106
+   ========================================================================== */
+
 @theme inline {
-    --font-heading: var(--font-sans);
-    --font-sans: 'Geist Variable', sans-serif;
-    --color-sidebar-ring: var(--sidebar-ring);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar: var(--sidebar);
-    --color-chart-5: var(--chart-5);
-    --color-chart-4: var(--chart-4);
-    --color-chart-3: var(--chart-3);
-    --color-chart-2: var(--chart-2);
-    --color-chart-1: var(--chart-1);
-    --color-ring: var(--ring);
-    --color-input: var(--input);
-    --color-border: var(--border);
-    --color-destructive: var(--destructive);
-    --color-accent-foreground: var(--accent-foreground);
-    --color-accent: var(--accent);
-    --color-muted-foreground: var(--muted-foreground);
-    --color-muted: var(--muted);
-    --color-secondary-foreground: var(--secondary-foreground);
-    --color-secondary: var(--secondary);
-    --color-primary-foreground: var(--primary-foreground);
-    --color-primary: var(--primary);
-    --color-popover-foreground: var(--popover-foreground);
-    --color-popover: var(--popover);
-    --color-card-foreground: var(--card-foreground);
-    --color-card: var(--card);
-    --color-foreground: var(--foreground);
+    /* Typography */
+    --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-heading: 'Outfit Variable', 'Geist Variable', ui-sans-serif, sans-serif;
+
+    /* shadcn semantic colors */
     --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+
+    /* Brand palette (from the logo) */
+    --color-brand-gold: var(--brand-gold);
+    --color-brand-amber: var(--brand-amber);
+    --color-brand-orange: var(--brand-orange);
+    --color-brand-ember: var(--brand-ember);
+    --color-brand-rust: var(--brand-rust);
+
+    /* Surfaces: layered charcoal for depth */
+    --color-surface-1: var(--surface-1);
+    --color-surface-2: var(--surface-2);
+    --color-surface-3: var(--surface-3);
+
+    /* Rating */
+    --color-rating: var(--rating);
+
+    /* Radius scale */
     --radius-sm: calc(var(--radius) * 0.6);
     --radius-md: calc(var(--radius) * 0.8);
     --radius-lg: var(--radius);
@@ -46,85 +73,132 @@
     --radius-2xl: calc(var(--radius) * 1.8);
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
+
+    /* Motion */
+    --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+    --animate-fade-up: fade-up 0.6s var(--ease-cinematic) both;
+
+    @keyframes fade-up {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
 }
 
-:root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
-}
-
+/* The app is dark-only; the same tokens apply with or without the .dark class. */
+:root,
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+    color-scheme: dark;
+
+    /* Brand */
+    --brand-gold: oklch(0.87 0.16 88);     /* #FDCF46 */
+    --brand-amber: oklch(0.80 0.16 72);    /* #F8A828 */
+    --brand-orange: oklch(0.69 0.17 52);   /* #E7731B */
+    --brand-ember: oklch(0.61 0.17 44);    /* #CE5716 */
+    --brand-rust: oklch(0.42 0.12 42);     /* #8A3106 */
+
+    /* Neutrals: near-black with a faint warm tint */
+    --background: oklch(0.135 0.004 56);
+    --foreground: oklch(0.965 0.006 80);
+    --surface-1: oklch(0.165 0.005 56);
+    --surface-2: oklch(0.195 0.006 56);
+    --surface-3: oklch(0.235 0.007 56);
+
+    --card: var(--surface-1);
+    --card-foreground: var(--foreground);
+    --popover: var(--surface-2);
+    --popover-foreground: var(--foreground);
+
+    --primary: var(--brand-amber);
+    --primary-foreground: oklch(0.17 0.02 50);
+    --secondary: var(--surface-3);
+    --secondary-foreground: var(--foreground);
+    --muted: var(--surface-2);
+    --muted-foreground: oklch(0.72 0.012 70);
+    --accent: oklch(0.25 0.02 60);
+    --accent-foreground: var(--foreground);
+    --destructive: oklch(0.66 0.2 25);
+
+    --border: oklch(1 0 0 / 9%);
+    --input: oklch(1 0 0 / 13%);
+    --ring: var(--brand-amber);
+
+    --rating: var(--brand-gold);
+
+    --chart-1: var(--brand-gold);
+    --chart-2: var(--brand-amber);
+    --chart-3: var(--brand-orange);
+    --chart-4: var(--brand-ember);
+    --chart-5: var(--brand-rust);
+
+    --sidebar: var(--surface-1);
+    --sidebar-foreground: var(--foreground);
+    --sidebar-primary: var(--brand-amber);
+    --sidebar-primary-foreground: oklch(0.17 0.02 50);
+    --sidebar-accent: var(--surface-3);
+    --sidebar-accent-foreground: var(--foreground);
+    --sidebar-border: oklch(1 0 0 / 9%);
+    --sidebar-ring: var(--brand-amber);
+
+    --radius: 0.75rem;
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+    * {
+        @apply border-border outline-ring/50;
     }
-  body {
-    @apply bg-background text-foreground;
+    html {
+        @apply font-sans antialiased;
+        scroll-behavior: smooth;
     }
-  html {
-    @apply font-sans;
+    body {
+        @apply bg-background text-foreground;
+        min-height: 100svh;
     }
+    h1, h2, h3, h4 {
+        @apply font-heading tracking-tight text-balance;
+    }
+    ::selection {
+        background: color-mix(in oklch, var(--brand-amber) 35%, transparent);
+    }
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+/* Page-width container used by every section */
+@utility container-page {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 80rem;
+    padding-inline: 1rem;
+    @media (width >= 40rem) { padding-inline: 1.5rem; }
+    @media (width >= 64rem) { padding-inline: 2rem; }
+}
+
+/* Signature gradient from the logo; use sparingly (CTAs, highlights) */
+@utility bg-brand-gradient {
+    background-image: linear-gradient(135deg, var(--brand-gold) 0%, var(--brand-amber) 40%, var(--brand-orange) 75%, var(--brand-ember) 100%);
+}
+
+@utility text-brand-gradient {
+    background-image: linear-gradient(120deg, var(--brand-gold), var(--brand-amber) 45%, var(--brand-orange));
+    background-clip: text;
+    color: transparent;
+}
+
+/* Subtle warm glow behind hero areas, echoing the logo's sunset */
+@utility bg-spotlight {
+    background-image:
+        radial-gradient(60% 50% at 50% 0%, color-mix(in oklch, var(--brand-orange) 14%, transparent) 0%, transparent 70%),
+        radial-gradient(40% 35% at 85% 10%, color-mix(in oklch, var(--brand-gold) 6%, transparent) 0%, transparent 70%);
+}
+
+/* Thin, unobtrusive scrollbars for horizontal rails */
+@utility scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--surface-3) transparent;
 }
